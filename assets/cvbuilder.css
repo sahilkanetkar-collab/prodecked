@@ -27,6 +27,7 @@
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
 .two .full{grid-column:1/-1}
+.two>label{align-content:end}
 .cvform label{display:grid;gap:6px;font-weight:600;font-size:14.5px;min-width:0}
 .cvform label .hint{font-weight:400;font-size:13px;color:var(--ink-2)}
 .cvform textarea.txt{min-height:84px}
@@ -35,7 +36,7 @@
 .cvform hr{border:0;border-top:1px solid var(--rule);margin:2px 0}
 .photo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .photo-row img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
-.note{font-size:13.5px;color:var(--ink-2)}
+.cvnote{margin:0;font-size:13.5px;color:var(--ink-2)}
 
 /* ---------- preview ---------- */
 .cvside{position:sticky;top:78px;display:grid;gap:12px}
