@@ -1,0 +1,262 @@
+/* ProDecked — CV Builder.
+   The tool chrome uses the site tokens (site.css). The CV page itself is always white paper with
+   its own colours, so it prints the same in light and dark mode. One A4 page = 794 x 1123 px. */
+
+[hidden]{display:none !important}
+
+/* ---------- design picker ---------- */
+.cvpick{display:grid;gap:16px}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+@media (max-width:560px){.tplgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tpl small{display:none}}
+.tpl{display:grid;gap:8px;align-content:start;padding:8px;border:2px solid var(--rule);border-radius:12px;background:var(--paper);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.tpl:hover{border-color:var(--ink-2)}
+.tpl[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.tpl .tb{display:block;position:relative;width:100%;aspect-ratio:794/1123;overflow:hidden;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.tpl .tb>.cvp{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.tpl b{font-size:14.5px;line-height:1.2}
+.tpl small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.35;font-weight:400}
+.cvcolors{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cvcolors .fl{font-weight:700;font-size:15px;margin-right:4px}
+.sw{flex:0 0 34px;width:34px;height:34px;min-height:0;line-height:0;border-radius:50%;border:3px solid var(--sheet);box-shadow:0 0 0 1.5px var(--rule);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--ink)}
+
+/* ---------- form ---------- */
+.cvform{display:grid;gap:22px}
+.cvform fieldset{border:0;padding:0;margin:0;display:grid;gap:12px;min-width:0}
+.cvform legend{font-family:var(--f-display);font-weight:700;font-size:19px;margin-bottom:10px;padding:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.two .full{grid-column:1/-1}
+.cvform label{display:grid;gap:6px;font-weight:600;font-size:14.5px;min-width:0}
+.cvform label .hint{font-weight:400;font-size:13px;color:var(--ink-2)}
+.cvform textarea.txt{min-height:84px}
+.rep{border:1.5px dashed var(--rule);border-radius:12px;padding:12px;display:grid;gap:10px}
+.rep .rm{justify-self:end}
+.cvform hr{border:0;border-top:1px solid var(--rule);margin:2px 0}
+.photo-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo-row img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+.note{font-size:13.5px;color:var(--ink-2)}
+
+/* ---------- preview ---------- */
+.cvside{position:sticky;top:78px;display:grid;gap:12px}
+.cvstage{position:relative;overflow:hidden;border-radius:10px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--rule)}
+.cvstage>.cvp{position:absolute;left:0;top:0;transform-origin:0 0}
+.cvacts{display:flex;flex-wrap:wrap;gap:8px}
+.pagenote{font-size:14px;color:var(--ink-2)}
+.pagenote.warn{color:var(--pen)}
+.examplebadge{position:absolute;right:10px;bottom:10px;z-index:3;background:var(--hi);color:var(--hi-ink);font:700 12.5px var(--f-body);padding:5px 10px;border-radius:99px}
+.pbreak{position:absolute;left:0;right:0;border-top:2px dashed #e0473a;z-index:4;pointer-events:none}
+.pbreak span{position:absolute;right:8px;top:-22px;background:#e0473a;color:#fff;font:600 12px "IBM Plex Sans",sans-serif;padding:2px 8px;border-radius:4px}
+@media (max-width:900px){.cvside{position:static}}
+
+/* =====================================================================
+   The CV page. Every design shares this markup:
+   .cvp > header.cv-h > (.cv-vis) + .cv-id > h1, .cv-hl, .cv-ct > span
+   .cvp > .cv-b > .cv-m (main sections) + .cv-s (side sections)
+   ===================================================================== */
+.cvp{
+  --a:#1f6b61;
+  --as:color-mix(in srgb,var(--a) 11%,#fff);
+  --am:color-mix(in srgb,var(--a) 35%,#fff);
+  --ink:#1e2326;--mut:#5d6468;--rl:#dfe2e4;
+  --d:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --b:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  width:794px;min-height:1123px;background:#fff;color:var(--ink);
+  font:13.5px/1.48 var(--b);padding:46px 56px;box-sizing:border-box;
+  text-align:left;overflow-wrap:anywhere;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.cvp *{box-sizing:border-box}
+.cvp h1,.cvp h2,.cvp h3,.cvp p,.cvp ul{margin:0}
+.cvp h1{font:700 32px/1.1 var(--d);letter-spacing:-.01em;color:var(--ink)}
+.cvp .cv-h{display:flex;align-items:center;gap:20px}
+.cvp .cv-id{min-width:0;flex:1}
+.cvp .cv-hl{margin-top:4px;font-size:15px;font-weight:600;color:var(--a)}
+.cvp .cv-ct{margin-top:8px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 0}
+.cvp .cv-ct span+span::before{content:"·";margin:0 8px;color:var(--am)}
+.cvp .cv-vis{flex:none;width:92px;height:92px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--a);color:#fff;font:700 34px/1 var(--d)}
+.cvp .cv-vis img{width:100%;height:100%;object-fit:cover;display:block}
+.cvp .cv-b{display:flex;flex-direction:column}
+.cvp .cv-m{order:1;display:grid;gap:15px;align-content:start}
+.cvp .cv-s{order:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 30px;align-content:start;margin-top:15px}
+.cvp .cv-s:empty{display:none}
+.cvp .cv-b{margin-top:18px}
+.cvp .sec{break-inside:avoid;page-break-inside:avoid}
+.cvp .sec h2{font:700 13px/1.2 var(--d);text-transform:uppercase;letter-spacing:.1em;color:var(--a);padding-bottom:5px;border-bottom:1.5px solid var(--as);margin-bottom:7px}
+.cvp .sec p{margin:0}
+.cvp ul.bl{padding-left:17px;display:grid;gap:3px}
+.cvp ul.bl li::marker{color:var(--a)}
+.cvp .ent{display:grid;gap:3px;break-inside:avoid}
+.cvp .ent+.ent{margin-top:8px}
+.cvp .ent-r{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.cvp .ent-t{font-weight:700}
+.cvp .ent-o{color:var(--mut)}
+.cvp .ent-d{flex:none;font-size:12.5px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
+.cvp .ent ul.bl{margin-top:3px}
+.cvp ul.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap}
+.cvp ul.tags li+li::before{content:"·";margin:0 8px;color:var(--am)}
+.cvp table.edu{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.cvp table.edu th,.cvp table.edu td{border:1px solid #c9cdd0;padding:5px 8px;text-align:left;vertical-align:top}
+.cvp table.edu th{background:var(--as);font-weight:700}
+.cvp .ph-empty{color:#a3a9ad;font-style:italic}
+
+/* chips used by several designs for skills and languages */
+.cvp.chips ul.tags{gap:6px}
+.cvp.chips ul.tags li{background:var(--as);color:var(--ink);padding:2px 9px;border-radius:99px;font-size:12px}
+.cvp.chips ul.tags li+li::before{content:none}
+
+/* 1 Classic: centred serif header, ruled headings */
+.cvp.t-classic{--d:Georgia,"Times New Roman",serif}
+.cvp.t-classic .cv-h{flex-direction:column;text-align:center;gap:4px}
+.cvp.t-classic .cv-ct{justify-content:center}
+.cvp.t-classic .cv-h{padding-bottom:12px;border-bottom:2px solid var(--a)}
+.cvp.t-classic .cv-vis{display:none}
+.cvp.t-classic .sec h2{font-size:13px;letter-spacing:.14em;border-bottom-color:var(--am)}
+
+/* 2 Executive: all serif, double rule, small caps */
+.cvp.t-executive{--d:Georgia,"Times New Roman",serif;--b:Georgia,"Times New Roman",serif;font-size:13.5px}
+.cvp.t-executive h1{font-size:36px;font-weight:400;letter-spacing:.01em}
+.cvp.t-executive .cv-hl{font-style:italic;font-weight:400;color:var(--mut)}
+.cvp.t-executive .cv-h{padding-bottom:14px;border-bottom:4px double var(--a)}
+.cvp.t-executive .cv-vis{display:none}
+.cvp.t-executive .sec h2{font-variant:small-caps;text-transform:none;font-size:17px;letter-spacing:.06em;font-weight:400;color:var(--a);border:0;padding:0;margin-bottom:6px}
+.cvp.t-executive .ent-d{font-style:italic}
+
+/* 3 Sidebar: coloured left column with photo or initials */
+.cvp.t-sidebar{padding:0;display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"v h" "s m";grid-template-rows:auto 1fr;
+  background:linear-gradient(90deg,var(--a) 0 250px,#fff 250px)}
+.cvp.t-sidebar .cv-h,.cvp.t-sidebar .cv-b{display:contents}
+.cvp.t-sidebar .cv-vis{grid-area:v;margin:44px auto 0;width:130px;height:130px;background:rgba(255,255,255,.16);font-size:44px;border:4px solid rgba(255,255,255,.35)}
+.cvp.t-sidebar .cv-id{grid-area:h;padding:48px 44px 0}
+.cvp.t-sidebar h1{font-size:34px}
+.cvp.t-sidebar .cv-ct{display:grid;gap:2px}
+.cvp.t-sidebar .cv-ct span+span::before{content:none}
+.cvp.t-sidebar .cv-s{grid-area:s;grid-template-columns:minmax(0,1fr);margin:0;padding:30px 28px 44px;color:#fff;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cvp.t-sidebar .cv-s .sec h2{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.cvp.t-sidebar .cv-s ul.bl li::marker{color:#fff}
+.cvp.t-sidebar .cv-s ul.tags{display:grid;gap:3px}
+.cvp.t-sidebar .cv-s ul.tags li+li::before{content:none}
+.cvp.t-sidebar .cv-m{grid-area:m;padding:26px 44px 44px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* 4 Right rail: tinted panel on the right */
+.cvp.t-rail .cv-vis{display:none}
+.cvp.t-rail h1{font-size:36px}
+.cvp.t-rail .cv-h{padding-bottom:18px;border-bottom:1px solid var(--rl)}
+.cvp.t-rail .cv-b{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px}
+.cvp.t-rail .cv-s{grid-template-columns:minmax(0,1fr);margin:0;background:var(--as);border-radius:10px;padding:18px 16px}
+.cvp.t-rail .cv-s .sec h2{border-bottom-color:var(--am)}
+.cvp.t-rail .cv-s ul.tags{display:grid;gap:2px}
+.cvp.t-rail .cv-s ul.tags li+li::before{content:none}
+
+/* 5 Banner: full-width colour header */
+.cvp.t-banner{padding:0}
+.cvp.t-banner .cv-h{background:var(--a);color:#fff;padding:40px 58px 34px;gap:26px}
+.cvp.t-banner h1{color:#fff;font-size:38px}
+.cvp.t-banner .cv-hl{color:#fff;opacity:.88}
+.cvp.t-banner .cv-ct{color:#fff;opacity:.85}
+.cvp.t-banner .cv-ct span+span::before{color:#fff}
+.cvp.t-banner .cv-vis{width:104px;height:104px;border:4px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15)}
+.cvp.t-banner .cv-vis.mono{display:none}
+.cvp.t-banner .cv-b{margin:0;padding:30px 58px 48px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:30px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cvp.t-banner .cv-s{grid-template-columns:minmax(0,1fr);margin:0;padding-left:22px;border-left:2px solid var(--as)}
+.cvp.t-banner .cv-s ul.tags{display:grid;gap:2px}
+.cvp.t-banner .cv-s ul.tags li+li::before{content:none}
+
+/* 6 Timeline: entries hang off a vertical line */
+.cvp.t-timeline .cv-vis{display:none}
+.cvp.t-timeline h1{font-size:36px}
+.cvp.t-timeline .sec h2{font-family:var(--b);font-size:11.5px;letter-spacing:.16em;color:var(--mut);border:0;padding:0;display:flex;align-items:center;gap:10px}
+.cvp.t-timeline .sec h2::after{content:"";flex:1;height:1px;background:var(--rl)}
+.cvp.t-timeline .ent{position:relative;padding-left:22px;margin-left:6px;border-left:2px solid var(--as);padding-bottom:4px}
+.cvp.t-timeline .ent+.ent{margin-top:0;padding-top:8px}
+.cvp.t-timeline .ent::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--a);border:3px solid #fff;box-shadow:0 0 0 1.5px var(--a)}
+.cvp.t-timeline .ent+.ent::before{top:12px}
+
+/* 7 Minimal: quiet, lots of white space */
+.cvp.t-minimal{--d:var(--b);padding:56px 66px}
+.cvp.t-minimal .cv-vis{display:none}
+.cvp.t-minimal h1{font:400 34px/1.1 var(--b);letter-spacing:-.01em}
+.cvp.t-minimal .cv-hl{color:var(--mut);font-weight:400}
+.cvp.t-minimal .cv-b{margin-top:28px}
+.cvp.t-minimal .cv-m,.cvp.t-minimal .cv-s{gap:18px}
+.cvp.t-minimal .cv-s{margin-top:20px}
+.cvp.t-minimal .sec h2{font:600 11px/1.2 var(--b);letter-spacing:.18em;color:var(--mut);border:0;padding:0;margin-bottom:10px}
+.cvp.t-minimal ul.bl li::marker{color:var(--mut)}
+
+/* 8 Compact: dense, fits more on one page */
+.cvp.t-compact{font-size:12px;line-height:1.4;padding:36px 42px}
+.cvp.t-compact .cv-vis{display:none}
+.cvp.t-compact h1{font-size:26px}
+.cvp.t-compact .cv-hl{font-size:13px;margin-top:2px}
+.cvp.t-compact .cv-ct{font-size:11.5px;margin-top:5px}
+.cvp.t-compact .cv-b{margin-top:14px}
+.cvp.t-compact .cv-m,.cvp.t-compact .cv-s{gap:10px}
+.cvp.t-compact .cv-s{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:10px}
+.cvp.t-compact .sec h2{background:var(--as);color:var(--ink);border:0;padding:4px 8px;font-size:11.5px;margin-bottom:6px;border-left:3px solid var(--a)}
+.cvp.t-compact .ent+.ent{margin-top:6px}
+.cvp.t-compact .ent-d{font-size:11.5px}
+
+/* 9 Cards: each section on its own card */
+.cvp.t-cards{background:#f1f3f4;padding:30px 34px;font-size:12.5px;line-height:1.42}
+.cvp.t-cards .cv-h{background:#fff;border-radius:12px;padding:16px 20px;border-left:6px solid var(--a)}
+.cvp.t-cards .cv-vis{width:70px;height:70px;font-size:26px}
+.cvp.t-cards h1{font-size:28px}
+.cvp.t-cards .ent+.ent{margin-top:6px}
+.cvp.t-cards .cv-b{margin-top:8px}
+.cvp.t-cards .cv-m,.cvp.t-cards .cv-s{gap:8px}
+.cvp.t-cards .cv-s{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cvp.t-cards .sec{background:#fff;border-radius:10px;padding:10px 16px}
+.cvp.t-cards .sec h2{border:0;padding:0;margin-bottom:5px}
+
+/* 10 Campus: Indian placement-CV style, table for academics, filled heading bars */
+.cvp.t-campus{--d:Georgia,"Times New Roman",serif;--b:Georgia,"Times New Roman",serif;font-size:12.5px;line-height:1.42;padding:40px 46px}
+.cvp.t-campus .cv-vis{display:none}
+.cvp.t-campus .cv-h{text-align:center;flex-direction:column;gap:2px}
+.cvp.t-campus h1{font-size:26px;text-transform:uppercase;letter-spacing:.08em}
+.cvp.t-campus .cv-hl{color:var(--ink);font-weight:400;font-style:italic;font-size:13px}
+.cvp.t-campus .cv-ct{justify-content:center;color:var(--ink);margin-top:4px}
+.cvp.t-campus .cv-b{margin-top:14px}
+.cvp.t-campus .cv-m,.cvp.t-campus .cv-s{gap:12px}
+.cvp.t-campus .cv-s{margin-top:12px}
+.cvp.t-campus .sec h2{background:var(--a);color:#fff;border:0;padding:4px 8px;font-size:12px;letter-spacing:.12em;margin-bottom:7px}
+.cvp.t-campus table.edu th{background:var(--as)}
+.cvp.t-campus .ent+.ent{margin-top:7px}
+
+/* 11 Monogram: initials badge (or photo), side column split by a rule */
+.cvp.t-monogram .cv-h{padding-bottom:20px;border-bottom:3px solid var(--a)}
+.cvp.t-monogram .cv-vis{border-radius:18px;width:96px;height:96px}
+.cvp.t-monogram .cv-b{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:0}
+.cvp.t-monogram .cv-m{padding-right:26px}
+.cvp.t-monogram .cv-s{grid-template-columns:minmax(0,1fr);margin:0;padding-left:24px;border-left:1px solid var(--rl)}
+.cvp.t-monogram .sec h2{border:0;padding:0;display:flex;align-items:center;gap:8px}
+.cvp.t-monogram .sec h2::before{content:"";width:9px;height:9px;background:var(--a);border-radius:2px}
+.cvp.t-monogram .cv-s ul.tags{display:grid;gap:2px}
+.cvp.t-monogram .cv-s ul.tags li+li::before{content:none}
+
+/* 12 Gutter: headings sit in a left margin */
+.cvp.t-gutter .cv-vis{display:none}
+.cvp.t-gutter .cv-h{padding-left:160px}
+.cvp.t-gutter h1{font-size:38px}
+.cvp.t-gutter .cv-id::after{content:"";display:block;width:56px;height:4px;background:var(--a);margin-top:14px;border-radius:2px}
+.cvp.t-gutter .cv-m,.cvp.t-gutter .cv-s{gap:16px}
+.cvp.t-gutter .cv-s{margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.cvp.t-gutter .sec{display:grid;grid-template-columns:140px minmax(0,1fr);gap:0 20px}
+.cvp.t-gutter .sec h2{grid-row:1/span 20}
+.cvp.t-gutter .sec h2{border:0;padding:2px 0 0;text-align:right;font-size:11.5px;color:var(--mut)}
+.cvp.t-gutter .sec>:not(h2){grid-column:2}
+
+/* ---------- print: only the CV, at full size, A4 ---------- */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff !important}
+  .top,.foot,.noprint{display:none !important}
+  main.wrap{max-width:none;padding:0;margin:0}
+  .workbench{display:block}
+  .cvside{position:static;display:block}
+  .cvside>.panel{padding:0 !important;margin:0;border:0;border-radius:0;box-shadow:none;background:none}
+  .cvside .noprint+*{margin:0}
+  .cvstage{height:auto !important;overflow:visible;border:0;border-radius:0;box-shadow:none}
+  .cvstage>.cvp{position:static;transform:none !important;width:100%;min-height:100vh;box-shadow:none}
+  .pbreak,.examplebadge{display:none !important}
+}

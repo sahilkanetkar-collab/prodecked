@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free CV maker for students · ProDecked</title>
+<meta name="description" content="Fill in your details, pick one of 12 CV designs and download a print-ready A4 PDF. Free, no sign-up, and your details stay on your device.">
+<link rel="canonical" href="https://prodecked.com/cv-builder">
+<meta property="og:title" content="Free CV maker for students · ProDecked"><meta property="og:description" content="Fill in your details, pick one of 12 CV designs and download a print-ready A4 PDF. Free, no sign-up, and your details stay on your device."><meta property="og:type" content="website"><meta property="og:url" content="https://prodecked.com/cv-builder"><meta property="og:image" content="https://prodecked.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4a44">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/cvbuilder.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CV Builder \u00b7 ProDecked", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Fill in your details, pick one of 12 CV designs and download a print-ready A4 PDF. Free, no sign-up, and your details stay on your device."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my information uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The CV is made in your browser. Your details are saved only in this browser on this device, so you can close the page and come back."}}, {"@type": "Question", "name": "How do I get a PDF on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Tap Download PDF. On Android choose Save as PDF as the printer. On iPhone, tap Share in the print screen and choose Save to Files."}}, {"@type": "Question", "name": "Which design should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Classic, Executive and Campus are safest for formal applications and college admissions. Sidebar, Banner and Cards suit internships and startups."}}, {"@type": "Question", "name": "Should my CV be one page?", "acceptedAnswer": {"@type": "Answer", "text": "For students, yes. The preview marks where page 2 would start. If it spills over, shorten a few points or try the Compact design."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no sign-up and no watermark."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+<a class="brand" href="./" aria-label="ProDecked home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<nav class="nav" aria-label="Main">
+<a href="./#tools">All tools</a><a class="hide-s" href="./#teachers">For teachers</a><a class="hide-s" href="privacy.html">Privacy</a>
+</nav>
+<button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><a href="./">ProDecked</a> / <a href="./#student-tools">Student tools</a> / CV Builder</nav>
+<div class="toolhead noprint"><h1>Make your CV</h1><p>Pick a design, fill in your details, and download a print-ready A4 PDF. Switch designs any time without retyping.</p><div class="pills"><span class="pill hi">Free</span><span class="pill">12 designs</span><span class="pill">Saved on this device only</span></div></div>
+
+<section class="panel noprint" aria-labelledby="pickH" style="margin-bottom:18px"><h2 class="ph" id="pickH">1 · Pick a design</h2>
+<div class="cvpick"><div class="tplgrid" id="tplGrid"></div>
+<div class="cvcolors" id="swatches" role="group" aria-label="Colour"><span class="fl">Colour</span></div></div></section>
+
+<div class="workbench" style="grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)">
+<section class="panel noprint" aria-labelledby="formH"><h2 class="ph" id="formH">2 · Your details</h2>
+<form class="cvform" id="cvForm" autocomplete="on" onsubmit="return false">
+<fieldset><legend>About you</legend><div class="two">
+<label>Full name<input class="txt" id="f-name" autocomplete="name" placeholder="e.g. Aarav Mehta"></label>
+<label>Headline <span class="hint">One line about you</span><input class="txt" id="f-headline" placeholder="e.g. B.Com student · Aspiring analyst"></label>
+<label>Email<input class="txt" id="f-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label>Phone<input class="txt" id="f-phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000"></label>
+<label>City<input class="txt" id="f-city" autocomplete="address-level2" placeholder="e.g. Ahmedabad"></label>
+<label>LinkedIn or website <span class="hint">Optional</span><input class="txt" id="f-link" placeholder="linkedin.com/in/yourname"></label>
+<div class="full"><label for="f-photo">Photo <span class="hint">Optional. A plain, front-facing photo works best.</span></label>
+<div class="photo-row" style="margin-top:6px"><img id="photoPrev" alt="Your photo" hidden><input id="f-photo" type="file" accept="image/*"><button type="button" class="btn btn-ghost btn-sm" id="photoRemove" hidden>Remove photo</button></div>
+<p class="note" id="photoNote" style="margin-top:6px"></p></div>
+<label class="full">Summary <span class="hint">2 or 3 sentences: who you are and what you want next</span><textarea class="txt" id="f-summary" rows="3" placeholder="Commerce student with strong analytical skills, looking for a role in marketing."></textarea></label>
+</div></fieldset>
+<hr>
+<fieldset><legend>Education</legend><p class="note">Newest first. Add Class 10, Class 12, graduation and anything else.</p>
+<div id="eduList" style="display:grid;gap:10px"></div>
+<button type="button" class="btn btn-ghost btn-sm" id="addEdu" style="justify-self:start">+ Add education</button></fieldset>
+<hr>
+<fieldset><legend>Work and internships</legend><p class="note">Leave it empty if you haven't worked yet. The section won't appear.</p>
+<div id="expList" style="display:grid;gap:10px"></div>
+<button type="button" class="btn btn-ghost btn-sm" id="addExp" style="justify-self:start">+ Add a job or internship</button></fieldset>
+<hr>
+<fieldset><legend>Leadership and activities</legend>
+<label>Positions of responsibility <span class="hint">One per line, e.g. class representative, club head</span><textarea class="txt" id="f-por" rows="3"></textarea></label>
+<label>Projects <span class="hint">One per line</span><textarea class="txt" id="f-projects" rows="3"></textarea></label>
+<label>Achievements <span class="hint">One per line: prizes, ranks, scholarships</span><textarea class="txt" id="f-achievements" rows="3"></textarea></label>
+<label>Extracurricular activities <span class="hint">One per line: sports, music, volunteering</span><textarea class="txt" id="f-extra" rows="3"></textarea></label>
+</fieldset>
+<hr>
+<fieldset><legend>Skills and more</legend><div class="two">
+<label class="full">Skills <span class="hint">Separate with commas</span><input class="txt" id="f-skills" placeholder="MS Excel, Canva, Public speaking"></label>
+<label class="full">Entrance exams <span class="hint">One per line: exam, year, score or percentile</span><textarea class="txt" id="f-exams" rows="2" placeholder="CAT 2025: 92 percentile"></textarea></label>
+<label class="full">Certificates <span class="hint">One per line</span><textarea class="txt" id="f-certs" rows="2"></textarea></label>
+<label>Languages <span class="hint">Commas</span><input class="txt" id="f-languages" placeholder="English, Hindi, Gujarati"></label>
+<label>Interests <span class="hint">Commas</span><input class="txt" id="f-interests" placeholder="Chess, Reading, Cricket"></label>
+</div></fieldset>
+</form></section>
+
+<div class="cvside">
+<section class="panel" aria-labelledby="cvH" style="padding:16px"><h2 class="ph noprint" id="cvH">3 · Your CV</h2>
+<div class="cvstage" id="cvStage"><span class="examplebadge noprint" id="exampleBadge">Example · start typing to make it yours</span><div class="cvp" id="cvPage"></div></div>
+<div class="noprint" style="display:grid;gap:10px;margin-top:14px">
+<p class="pagenote" id="pageNote" aria-live="polite"></p>
+<div class="cvacts"><button type="button" class="btn btn-primary" id="pdfBtn">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Copy as text</button><button type="button" class="btn btn-ghost btn-sm" id="exampleBtn">Load example</button><button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Clear</button></div>
+<p class="note">Download PDF opens your browser's print screen. Choose <b>Save as PDF</b> as the printer. Your details stay saved in this browser.</p>
+<div class="status" id="cvStatus" aria-live="polite"></div>
+</div></section>
+</div>
+</div>
+
+<section class="block noprint"><h2>Questions</h2><div class="faq"><details><summary>Is my information uploaded anywhere?</summary><p>No. The CV is made in your browser. Your details are saved only in this browser on this device, so you can close the page and come back.</p></details><details><summary>How do I get a PDF on my phone?</summary><p>Tap Download PDF. On Android choose Save as PDF as the printer. On iPhone, tap Share in the print screen and choose Save to Files.</p></details><details><summary>Which design should I pick?</summary><p>Classic, Executive and Campus are safest for formal applications and college admissions. Sidebar, Banner and Cards suit internships and startups.</p></details><details><summary>Should my CV be one page?</summary><p>For students, yes. The preview marks where page 2 would start. If it spills over, shorten a few points or try the Compact design.</p></details><details><summary>Is it free?</summary><p>Yes, with no sign-up and no watermark.</p></details></div></section>
+</main>
+<footer class="foot noprint"><div class="wrap">
+<div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<p style="margin-top:12px;max-width:34ch">Free PowerPoint tools that run in your browser. Your files never leave your device.</p>
+<p style="margin-top:12px"><a href="privacy.html">Privacy</a> · <a href="studio.html">Studio (all settings)</a></p></div>
+<div><h4>Create from questions</h4><ul><li><a href="mcq-to-quiz-ppt.html">MCQ to Quiz Deck</a></li><li><a href="shuffle-question-sets.html">Shuffle Question Sets</a></li><li><a href="question-paper-pdf.html">Question Paper PDF</a></li></ul></div><div><h4>Teach with your slides</h4><ul><li><a href="quiz-answer-reveal.html">Add Answer Reveals</a></li><li><a href="countdown-timer-ppt.html">Countdown Timer</a></li><li><a href="animate-ppt.html">Animate Bullets</a></li><li><a href="bigger-text-ppt.html">Make Text Bigger</a></li></ul></div><div><h4>Polish a deck</h4><ul><li><a href="add-slide-numbers.html">Add Slide Numbers</a></li><li><a href="watermark-ppt.html">Watermark or Logo</a></li><li><a href="ppt-transitions.html">Add Transitions</a></li><li><a href="ppt-background-theme.html">Background &amp; Theme</a></li></ul></div>
+</div></footer>
+<script src="assets/stats.js"></script>
+<script src="assets/app.js?v=5"></script><script src="assets/cvbuilder.js?v=1"></script>
+</body></html>

@@ -33,6 +33,7 @@ Ask Claude to switch the domain. Every page, the sitemap and the privacy email u
 | Polish a deck | Add Slide Numbers · Watermark or Logo · Add Transitions · Background & Theme |
 | Fix and clean | Compress PPT · Repair PPT · Remove Animations · Clean Before Sharing |
 | Extract | Extract Images · PPT to Text |
+| Student tools | CV Builder |
 
 The homepage lists these as coming soon: Merge PPTs, PDF to PPT, Flashcard Deck, Certificate Maker, Deck to Online Test, PPT to PDF or Video, Translate a Deck and Answer-Key Checker.
 
@@ -51,3 +52,11 @@ password-protected, old `.ppt`, a PDF/Word/Excel/Keynote file renamed to `.pptx`
 (cloud shortcut, file still open). Damaged files (cut off or broken copies) are rebuilt entry by entry on the Repair PPT page; the
 other tools send people to Repair PPT first. Repair also rebuilds a missing `[Content_Types].xml` / `_rels/.rels` and gives slides
 that lost their links file their layout back.
+
+## Student tools (added 26 Nov 2026)
+
+`cv-builder.html` (with `assets/cvbuilder.js` and `assets/cvbuilder.css`) is the first tool that isn't about slides.
+Students fill in a form, pick one of 12 designs and a colour, and download an A4 PDF through the browser's print screen
+(Save as PDF). Details are kept only in that browser (localStorage key `pd.cv.v1`). To add a design: add an entry to
+`TEMPLATES` in `cvbuilder.js` and a `.cvp.t-<id>` block in `cvbuilder.css`; every design shares the same markup.
+Usage lines use tool `cv-builder`; the `tag` column holds the design picked.
