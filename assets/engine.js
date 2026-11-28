@@ -14,7 +14,7 @@ function parseRange(str,n){
   s=s.replace(/[\u2010-\u2015~]/g,"-")                                   /* en/em dashes, tilde */
      .replace(/(\d)\s*(?:\.\.+|\.|:|to|till|until|through|thru|bis|hasta|al|à|a)\s*(?=\d)/g,"$1-") /* 1.11, 1..11, 1 to 11, 1 à 11 */
      .replace(/\b(?:slides?|slide no\.?|diapositivas?|diapositives?|diapos?|folien?)\b/g," ")
-     .replace(/\s+(?:and|et|y|und|e)\s+|[;&+\/|]/g,",")                 /* 2 and 5, 2;5, 2&5 */
+     .replace(/\s+(?:and|et|y|und|e)\s+|[;&+\/|،؛，、]/g,",") /* 2 and 5, 2;5, 2&5, Arabic/Chinese/Japanese commas */
      .replace(/(\d)\s+(?=\d)/g,"$1,");                                    /* "2 5 9" */
   for(const part of s.split(",")){
     const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);

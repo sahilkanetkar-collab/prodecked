@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ProDecked Studio · every PowerPoint setting in one place</title>
+<meta name="description" content="ProDecked Studio: animate bullets, add transitions, answer reveals, timers, slide numbers, watermarks and new backgrounds to a whole PowerPoint in one go. Free, runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://prodecked.com/studio">
+<meta property="og:title" content="ProDecked Studio · every PowerPoint setting in one place"><meta property="og:description" content="Every ProDecked PowerPoint setting on one page. Free, runs in your browser, nothing uploaded."><meta property="og:image" content="https://prodecked.com/assets/og.png"><meta property="og:type" content="website"><meta property="og:url" content="https://prodecked.com/studio">
+<meta name="twitter:card" content="summary_large_image">
 <!-- PWA -->
 
 <meta name="theme-color" content="#132b27">
@@ -576,7 +580,7 @@ function parseRange(str,n){
   s=s.replace(/[\u2010-\u2015~]/g,"-")                                   /* en/em dashes, tilde */
      .replace(/(\d)\s*(?:\.\.+|\.|:|to|till|until|through|thru|bis|hasta|al|à|a)\s*(?=\d)/g,"$1-") /* 1.11, 1..11, 1 to 11, 1 à 11 */
      .replace(/\b(?:slides?|slide no\.?|diapositivas?|diapositives?|diapos?|folien?)\b/g," ")
-     .replace(/\s+(?:and|et|y|und|e)\s+|[;&+\/|]/g,",")                 /* 2 and 5, 2;5, 2&5 */
+     .replace(/\s+(?:and|et|y|und|e)\s+|[;&+\/|\u060C\u061B\uFF0C\u3001]/g,",")                 /* 2 and 5, 2;5, 2&5 */
      .replace(/(\d)\s+(?=\d)/g,"$1,");                                    /* "2 5 9" */
   for(const part of s.split(",")){
     const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
