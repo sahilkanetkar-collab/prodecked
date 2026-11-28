@@ -277,7 +277,13 @@ function initTool(){
       download(out.blob,out.name);
       track(id,"done",nFiles);
       const nx=nextPanel(id);if(nx)box.appendChild(nx);
-    }catch(e){console.error(e);pw.remove();progLbl.remove();showMsg("err","That didn't work",escH(e.message||String(e)));track(id,"fail",nFiles,(e&&(e.message||String(e)))||"unknown error")}
+    }catch(e){console.error(e);pw.remove();progLbl.remove();
+      const raw=(e&&(e.message||String(e)))||"unknown error";
+      /* a code error (not one of our own plain messages): say it in plain words, and keep where it broke for the usage log */
+      const isCode=e instanceof TypeError||e instanceof ReferenceError||e instanceof RangeError;
+      const at=isCode&&e.stack?((e.stack.match(/([\w-]+\.(?:js|html))(?:\?[^:]*)?:(\d+):\d+/)||[]).slice(1,3).join(":")):"";
+      const shown=isCode?(id==="repair-ppt"?"Part of this file is too badly damaged to rebuild here. Open it in PowerPoint and click Repair when it offers, or try an older copy of the file.":"Something went wrong inside the tool with this file. Try again, or try the file on Repair PPT first."):raw;
+      showMsg("err","That didn't work",escH(shown));track(id,"fail",nFiles,(at?"["+at+"] ":"")+raw)}
     go.disabled=false;go.textContent=label;
   });
 
