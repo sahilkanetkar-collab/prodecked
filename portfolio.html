@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free portfolio website for students · ProDecked</title>
+<meta name="description" content="Turn your CV into a one-page portfolio website and share it as a link. Three looks, your colours, no sign-up, and ProDecked stores nothing.">
+<link rel="canonical" href="https://prodecked.com/portfolio">
+<meta property="og:title" content="Free portfolio website for students · ProDecked"><meta property="og:description" content="Turn your CV into a one-page portfolio website and share it as a link. Three looks, your colours, no sign-up, and ProDecked stores nothing."><meta property="og:type" content="website"><meta property="og:url" content="https://prodecked.com/portfolio"><meta property="og:image" content="https://prodecked.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4a44">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/cvbuilder.css?v=2">
+<link rel="stylesheet" href="assets/coverletter.css?v=1">
+<link rel="stylesheet" href="assets/portfoliobuilder.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Portfolio Maker \u00b7 ProDecked", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Turn your CV into a one-page portfolio website and share it as a link. Three looks, your colours, no sign-up, and ProDecked stores nothing."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where are my details kept?", "acceptedAnswer": {"@type": "Answer", "text": "Inside the link itself. Everything after the # in your link is your portfolio, packed small. Browsers never send that part to any server, so ProDecked never sees or stores it. Anyone you give the link to can see the page."}}, {"@type": "Question", "name": "Why is the link so long?", "acceptedAnswer": {"@type": "Answer", "text": "Because your whole portfolio is inside it. It works fine on LinkedIn, WhatsApp and email. For a short address of your own, use Download as web page and upload the file to a free host such as Netlify Drop or GitHub Pages."}}, {"@type": "Question", "name": "I changed my CV. Does my portfolio update?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself: each link holds the details from when you copied it. After changing your CV, come back here and copy the new link."}}, {"@type": "Question", "name": "Is my phone number shown?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you switch it on. It's off at the start, because the page is public to anyone with the link."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no sign-up and no ads on your page."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+<a class="brand" href="./" aria-label="ProDecked home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<nav class="nav" aria-label="Main">
+<a href="./#tools">All tools</a><a class="hide-s" href="./#teachers">For teachers</a><a class="hide-s" href="privacy.html">Privacy</a>
+</nav>
+<button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">ProDecked</a> / <a href="./#student-tools">Student tools</a> / Portfolio</nav>
+<div class="toolhead"><h1>Make your portfolio website</h1><p>Your CV, turned into a one-page website you can share as a link: on LinkedIn, in emails, on your CV. Pick a look, check it on a phone, and copy your link.</p><div class="pills"><span class="pill hi">Free</span><span class="pill">Built from your CV</span><span class="pill">Share as a link</span><span class="pill">Nothing stored by us</span></div></div>
+
+<div class="workbench" style="grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)">
+<section class="panel" aria-labelledby="formH"><h2 class="ph" id="formH">1 · Your page</h2>
+<form class="cvform" id="pfForm" onsubmit="return false">
+<div class="clcv" id="cvBox"></div>
+<fieldset><legend>Look</legend>
+<div class="looks" id="looks" role="group" aria-label="Look"></div>
+<div class="cvcolors" id="swatches" role="group" aria-label="Colour"><span class="fl">Colour</span></div>
+</fieldset>
+<hr>
+<fieldset><legend>About you</legend>
+<label>Headline <span class="hint">Leave empty to use the one on your CV</span><input class="txt" id="f-headline"></label>
+<label>About me <span class="hint">Leave empty to use your CV summary. Write as “I”</span><textarea class="txt" id="f-about" rows="4"></textarea></label>
+</fieldset>
+<hr>
+<fieldset><legend>Links</legend><div class="two">
+<label>LinkedIn <span class="hint">Or leave empty to use your CV's</span><input class="txt" id="f-link1" inputmode="url"></label>
+<label>One more link <span class="hint">Optional: GitHub, Behance, blog</span><input class="txt" id="f-link2" inputmode="url" placeholder="github.com/yourname"></label>
+</div></fieldset>
+<hr>
+<fieldset><legend>Show on the page</legend><div class="togs">
+<label class="tog" id="o-email-row"><input type="checkbox" id="o-email"> <span>Email button</span></label><label class="tog" id="o-phone-row"><input type="checkbox" id="o-phone"> <span>Phone number <small>Anyone with the link will see it</small></span></label><label class="tog" id="o-city-row"><input type="checkbox" id="o-city"> <span>City</span></label><label class="tog" id="o-marks-row"><input type="checkbox" id="o-marks"> <span>Marks and CGPA</span></label><label class="tog" id="o-photo-row"><input type="checkbox" id="o-photo"> <span>Photo <small>Makes the link much longer</small></span></label>
+</div></fieldset>
+</form></section>
+
+<div class="cvside">
+<section class="panel" aria-labelledby="pvH" style="padding:16px">
+<div class="pvhead"><h2 class="ph" id="pvH">2 · Your website</h2><div class="pvseg" role="group" aria-label="Preview size"><button type="button" id="viewPhone" aria-pressed="true">Phone</button><button type="button" id="viewDesk" aria-pressed="false">Computer</button></div></div>
+<div class="pfbox" id="pfBox"><span class="examplebadge" id="exampleBadge">Example · make your CV to see yours</span><iframe id="pfFrame" title="Your portfolio preview"></iframe></div>
+<div style="display:grid;gap:10px;margin-top:14px">
+<label class="linkrow"><span class="fl">3 · Your link</span><input class="txt" id="linkOut" readonly placeholder="Your link appears here"></label>
+<p class="cvnote" id="linkNote"></p>
+<div class="cvacts"><button type="button" class="btn btn-primary" id="copyLink">Copy my link</button><button type="button" class="btn btn-ghost btn-sm" id="waLink">Share on WhatsApp</button><button type="button" class="btn btn-ghost btn-sm" id="openLink">Open my page</button><button type="button" class="btn btn-ghost btn-sm" id="dlPage">Download as web page</button></div>
+<div class="status" id="pfStatus" aria-live="polite"></div>
+</div></section>
+</div>
+</div>
+
+<section class="block"><h2>Questions</h2><div class="faq"><details><summary>Where are my details kept?</summary><p>Inside the link itself. Everything after the # in your link is your portfolio, packed small. Browsers never send that part to any server, so ProDecked never sees or stores it. Anyone you give the link to can see the page.</p></details><details><summary>Why is the link so long?</summary><p>Because your whole portfolio is inside it. It works fine on LinkedIn, WhatsApp and email. For a short address of your own, use Download as web page and upload the file to a free host such as Netlify Drop or GitHub Pages.</p></details><details><summary>I changed my CV. Does my portfolio update?</summary><p>Not by itself: each link holds the details from when you copied it. After changing your CV, come back here and copy the new link.</p></details><details><summary>Is my phone number shown?</summary><p>Only if you switch it on. It's off at the start, because the page is public to anyone with the link.</p></details><details><summary>Is it free?</summary><p>Yes, with no sign-up and no ads on your page.</p></details></div></section>
+</main>
+<footer class="foot noprint"><div class="wrap">
+<div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<p style="margin-top:12px;max-width:34ch">Free PowerPoint tools that run in your browser. Your files never leave your device.</p>
+<p style="margin-top:12px"><a href="privacy.html">Privacy</a> · <a href="studio.html">Studio (all settings)</a></p></div>
+<div><h4>Create from questions</h4><ul><li><a href="mcq-to-quiz-ppt.html">MCQ to Quiz Deck</a></li><li><a href="shuffle-question-sets.html">Shuffle Question Sets</a></li><li><a href="question-paper-pdf.html">Question Paper PDF</a></li></ul></div><div><h4>Teach with your slides</h4><ul><li><a href="quiz-answer-reveal.html">Add Answer Reveals</a></li><li><a href="countdown-timer-ppt.html">Countdown Timer</a></li><li><a href="animate-ppt.html">Animate Bullets</a></li><li><a href="bigger-text-ppt.html">Make Text Bigger</a></li></ul></div><div><h4>Polish a deck</h4><ul><li><a href="add-slide-numbers.html">Add Slide Numbers</a></li><li><a href="watermark-ppt.html">Watermark or Logo</a></li><li><a href="ppt-transitions.html">Add Transitions</a></li><li><a href="ppt-background-theme.html">Background &amp; Theme</a></li></ul></div>
+</div></footer>
+<script src="assets/stats.js"></script>
+<script src="assets/app.js?v=8"></script><script src="assets/portfolio-view.js?v=1"></script><script src="assets/portfolio.js?v=1"></script>
+</body></html>

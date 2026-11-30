@@ -80,3 +80,25 @@ Filled fields are highlighted until the student edits them. Scanned PDFs, photos
 All 12 ProDecked designs, saved as PDF, import back with every field in the right place (tested 30 Nov 2026).
 Usage lines: tool `cv-builder`, event `preset`, tag `import-pdf` / `import-docx` / `import-txt`; failures are `fail` lines
 starting with `import:`.
+
+## Cover Letter (added 30 Nov 2026)
+
+`cover-letter.html` (with `assets/coverletter.js` and `assets/coverletter.css`; it also loads `cvbuilder.css` for the shared
+form, picker and print styles). The student types the role and company; the letter is drafted from the CV Builder's saved
+details (localStorage `pd.cv.v1`): education, the first job or project, a position of responsibility or achievement, and
+skills. The draft uses fixed sentence patterns, no AI. Four paragraph boxes override the draft; an empty box uses it.
+A general "why this company" paragraph is highlighted on screen (not in print) until the student adds a reason.
+Four designs (Classic, Banner, Edge, Minimal), picked to match the CV design the first time. Download PDF (print) or
+Copy for email (with a subject line). Letter details are kept in `pd.cl.v1`. Usage lines use tool `cover-letter`.
+
+## Portfolio Website (added 30 Nov 2026)
+
+`portfolio.html` (builder: `assets/portfolio.js`, `assets/portfoliobuilder.css`) turns the CV Builder's saved details into a
+one-page website. `p.html` is the page people open (`assets/portfolio-view.js`, `assets/portfolio.css`, `noindex`).
+There is no server storage: the portfolio's details are packed into the link after `#` (JSON, deflate-compressed with the
+browser's CompressionStream, base64url; prefix `z`, or `j` for uncompressed). Browsers never send the `#` part to a server.
+A typical link is about 1,000 characters; a photo (re-encoded to 120 px) adds about 700. Everything decoded is escaped and
+links only open http(s), mailto or tel. Three looks (Clean, Bold, Dark) and the seven CV colours. Phone number is off by
+default. "Download as web page" builds one self-contained .html file (CSS and script inlined) that students can host for
+a short address of their own. Builder choices are kept in `pd.pf.v1`. Usage lines use tool `portfolio`.
+WhatsApp and LinkedIn link previews show the generic ProDecked card, because the details are only in the `#` part.
