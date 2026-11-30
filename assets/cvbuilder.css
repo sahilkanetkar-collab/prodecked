@@ -261,3 +261,22 @@
   .cvstage>.cvp{position:static;transform:none !important;width:100%;min-height:100vh;box-shadow:none}
   .pbreak,.examplebadge{display:none !important}
 }
+
+/* ---------- import an old CV ---------- */
+.cvimp-row{display:flex;gap:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cvimp-row>div:first-child{flex:1 1 320px;min-width:0}
+.cvimp .ph{margin-bottom:6px}
+.cvimp-go{display:grid;gap:6px;justify-items:center}
+.cvimp-go small{font-size:12.5px;color:var(--ink-2)}
+.cvimp-go .btn[aria-disabled="true"]{opacity:.6;pointer-events:none}
+.cvimp.drag{outline:2.5px dashed var(--blue);outline-offset:-6px}
+.cvimp-res{margin-top:14px;display:grid;gap:10px;font-size:14.5px}
+.cvimp-res .ok,.cvimp-res .err,.cvimp-res .warn{padding:10px 12px;border-radius:10px;line-height:1.45}
+.cvimp-res .ok{background:var(--blue-soft)}
+.cvimp-res .err{background:color-mix(in srgb,var(--pen) 14%,transparent)}
+.cvimp-res .warn{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+.cvimp-res details{border:1.5px dashed var(--rule);border-radius:10px;padding:10px 12px}
+.cvimp-res summary{cursor:pointer;font-weight:600}
+.cvimp-res textarea{width:100%;margin-top:8px;min-height:110px}
+.cvimp-res .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cvform .imp{background:color-mix(in srgb,var(--hi) 22%,var(--paper));border-color:var(--hi)}

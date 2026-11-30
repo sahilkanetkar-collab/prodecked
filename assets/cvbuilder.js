@@ -81,6 +81,7 @@ function readForm(){
 }
 function isEmpty(d){return !SIMPLE.some(k=>d[k])&&!d.edu.length&&!d.exp.length&&!d.photo}
 function fillForm(d){
+  document.querySelectorAll("#cvForm .imp").forEach(i=>i.classList.remove("imp"));
   SIMPLE.forEach(k=>{$("f-"+k).value=d[k]||""});
   $("eduList").innerHTML="";(d.edu&&d.edu.length?d.edu:[{},{}]).forEach(v=>addRow("edu",v));
   $("expList").innerHTML="";(d.exp&&d.exp.length?d.exp:[{}]).forEach(v=>addRow("exp",v));
@@ -237,6 +238,60 @@ function asText(d){
   return o.join("\n");
 }
 
+/* ---------- import an old CV (see cvimport.js) ---------- */
+const IMPORT_ERR={
+  SCANNED:"This PDF has no text we can read. It's probably a scan or a photo of your CV. Open the original in Word and save it as a PDF, then try again.",
+  EMPTY:"We couldn't find any text in this file.",
+  IMAGE:"That's a picture, not a document. Upload your CV as a PDF or Word file.",
+  OLD_DOC:"This is an old Word file (.doc). Open it in Word, choose Save As, pick .docx or PDF, and upload that.",
+  RTF:"This is an RTF file. Open it in Word, save it as .docx or PDF, and upload that.",
+  PASSWORD:"This PDF is password-protected. Save a copy without a password and try again.",
+  BAD_PDF:"This PDF couldn't be opened. It may be damaged. Try saving it again from Word.",
+  BAD_DOCX:"This Word file couldn't be opened. Try opening it in Word and saving it again, or save it as a PDF.",
+  TOO_BIG:"This file is very large for a CV. Upload a PDF or Word file under 15 MB.",
+  NETWORK:"The reader didn't load. Check your internet connection and try again.",
+  READ:"Your browser couldn't read the file. If it's on Google Drive or iCloud, download it to your device first.",
+  UNKNOWN:"We can read PDF and Word (.docx) files. Save your CV in one of those and try again."
+};
+function markImported(){
+  document.querySelectorAll("#cvForm .txt").forEach(i=>{if(i.type!=="file"&&i.value.trim())i.classList.add("imp")});
+}
+async function importCV(file){
+  if(!file||!window.PD_CVImport)return;
+  const res=$("impRes"),btn=$("impBtn");
+  const cur=readForm();
+  if(!isEmpty(cur)&&!confirm("Replace the details already in the form with the ones from your old CV?"))return;
+  btn.setAttribute("aria-disabled","true");btn.textContent="Reading your CV…";
+  res.hidden=false;res.innerHTML='<div class="ok">Reading '+esc(file.name)+" on your device…</div>";
+  try{
+    const {kind,lines}=await PD_CVImport.read(file);
+    const r=PD_CVImport.parse(lines);
+    fillForm({...r.data,photo:state.photo});refresh();markImported();
+    track("cv-builder","preset",1,"import-"+kind);
+    const few=r.filled.length<4;
+    let h='<div class="'+(few?"warn":"ok")+'"><b>'+(few?"We could only read part of it.":"Done. Your details are in the form below.")+"</b> "+
+      (r.filled.length?"We filled in: "+esc(r.filled.join(", "))+". ":"")+
+      "Everything we filled is <b>highlighted in yellow</b>. Check each section before you download: the sorting is done by simple rules, so a few things may be in the wrong box."+
+      (few?" This CV's layout may be unusual, so please fill in the rest by hand.":"")+"</div>";
+    const left=r.leftover.concat(r.notUsed.length?["", "Left out because a modern CV doesn't need them:"].concat(r.notUsed):[]);
+    if(r.leftover.length||r.notUsed.length){
+      h+='<details'+(r.leftover.length?" open":"")+"><summary>"+(r.leftover.length?"Text we couldn't place ("+r.leftover.length+")":"Details we left out ("+r.notUsed.length+")")+'</summary>'+
+        '<textarea class="txt" id="impLeft" readonly>'+esc(left.join("\n").trim())+"</textarea>"+
+        '<div class="acts" style="margin-top:8px"><button type="button" class="btn btn-ghost btn-sm" id="impCopy">Copy this text</button></div></details>';
+    }
+    h+='<div class="acts"><button type="button" class="btn btn-ghost btn-sm" id="impGo">Go to the form</button></div>';
+    res.innerHTML=h;
+    const cp=$("impCopy");if(cp)cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("impLeft").value);cp.textContent="Copied"}catch(e){$("impLeft").select()}});
+    $("impGo").addEventListener("click",()=>$("formH").scrollIntoView({behavior:"smooth",block:"start"}));
+  }catch(e){
+    const code=e&&e.message in IMPORT_ERR?e.message:"UNKNOWN";
+    res.innerHTML='<div class="err">'+esc(IMPORT_ERR[code])+" You can still fill in the form by hand.</div>";
+    track("cv-builder","fail",1,"import: "+(e&&e.message||"unknown"));
+  }finally{
+    btn.removeAttribute("aria-disabled");btn.textContent="Upload old CV";
+  }
+}
+
 function say(m){const s=$("cvStatus");s.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>{if(s.textContent===m)s.textContent=""},4000)}
 
 /* ---------- start ---------- */
@@ -248,7 +303,13 @@ document.addEventListener("DOMContentLoaded",()=>{
   markPicked();
 
   const form=$("cvForm");
-  form.addEventListener("input",refresh);
+  form.addEventListener("input",e=>{if(e.target.classList)e.target.classList.remove("imp");refresh()});
+  const impFile=$("impFile"),impPanel=$("impPanel");
+  impFile.addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";importCV(f)});
+  $("impBtn").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();impFile.click()}});
+  ["dragenter","dragover"].forEach(ev=>impPanel.addEventListener(ev,e=>{e.preventDefault();impPanel.classList.add("drag")}));
+  ["dragleave","drop"].forEach(ev=>impPanel.addEventListener(ev,e=>{e.preventDefault();impPanel.classList.remove("drag")}));
+  impPanel.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)importCV(f)});
   form.addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b){b.closest(".rep").remove();refresh()}});
   $("addEdu").addEventListener("click",()=>{addRow("edu");refresh()});
   $("addExp").addEventListener("click",()=>{addRow("exp");refresh()});
