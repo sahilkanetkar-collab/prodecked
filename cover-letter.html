@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free cover letter maker for students · ProDecked</title>
+<meta name="description" content="Write a cover letter for an internship or job in minutes. It uses your CV details to draft every paragraph, which you can edit. Free, no sign-up, and nothing leaves your device.">
+<link rel="canonical" href="https://prodecked.com/cover-letter">
+<meta property="og:title" content="Free cover letter maker for students · ProDecked"><meta property="og:description" content="Write a cover letter for an internship or job in minutes. It uses your CV details to draft every paragraph, which you can edit. Free, no sign-up, and nothing leaves your device."><meta property="og:type" content="website"><meta property="og:url" content="https://prodecked.com/cover-letter"><meta property="og:image" content="https://prodecked.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4a44">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/cvbuilder.css?v=2">
+<link rel="stylesheet" href="assets/coverletter.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cover Letter Builder \u00b7 ProDecked", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Write a cover letter for an internship or job in minutes. It uses your CV details to draft every paragraph, which you can edit. Free, no sign-up, and nothing leaves your device."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who writes the letter?", "acceptedAnswer": {"@type": "Answer", "text": "You do, with a head start. The page builds a draft from your CV details using fixed sentence patterns: no AI and nothing sent anywhere. Change any words you like before you download."}}, {"@type": "Question", "name": "What should I write in \u201cWhy this company\u201d?", "acceptedAnswer": {"@type": "Answer", "text": "One specific reason: a product you use, a campaign you liked, a cause they work on, or something a senior told you about working there. Recruiters skip letters that could be sent to any company."}}, {"@type": "Question", "name": "Do I need a CV first?", "acceptedAnswer": {"@type": "Answer", "text": "No, but it helps a lot. If you've made your CV on ProDecked in this browser, the letter uses your education, internships and skills automatically."}}, {"@type": "Question", "name": "Should I send it as a PDF or in the email?", "acceptedAnswer": {"@type": "Answer", "text": "If the application asks for a cover letter file, download the PDF. If you're applying by email, use Copy for email and paste it into the body, with your CV attached."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no sign-up and no watermark."}}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top noprint"><div class="wrap">
+<a class="brand" href="./" aria-label="ProDecked home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<nav class="nav" aria-label="Main">
+<a href="./#tools">All tools</a><a class="hide-s" href="./#teachers">For teachers</a><a class="hide-s" href="privacy.html">Privacy</a>
+</nav>
+<button class="themebtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+</div></header>
+<main class="wrap">
+<nav class="crumbs noprint" aria-label="Breadcrumb"><a href="./">ProDecked</a> / <a href="./#student-tools">Student tools</a> / Cover Letter</nav>
+<div class="toolhead noprint"><h1>Write your cover letter</h1><p>Type the role and the company. We draft every paragraph from your CV; you change any words you like and download a one-page PDF or copy it into an email.</p><div class="pills"><span class="pill hi">Free</span><span class="pill">Drafted from your CV</span><span class="pill">4 designs</span><span class="pill">Saved on this device only</span></div></div>
+
+<section class="panel noprint" aria-labelledby="pickH" style="margin-bottom:18px"><h2 class="ph" id="pickH">1 · Pick a design</h2>
+<div class="cvpick"><div class="tplgrid" id="tplGrid"></div>
+<div class="cvcolors" id="swatches" role="group" aria-label="Colour"><span class="fl">Colour</span></div></div></section>
+
+<div class="workbench" style="grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)">
+<section class="panel noprint" aria-labelledby="formH"><h2 class="ph" id="formH">2 · The job and you</h2>
+<form class="cvform" id="clForm" autocomplete="on" onsubmit="return false">
+<div class="clcv" id="cvBox"></div>
+<fieldset><legend>What you're applying for</legend>
+<div class="kinds" role="radiogroup" aria-label="Type"><label><input type="radio" name="kind" value="internship" checked> Internship</label><label><input type="radio" name="kind" value="job"> Job</label></div>
+<div class="two">
+<label>Role<input class="txt" id="f-role" placeholder="e.g. Marketing Intern"></label>
+<label>Company<input class="txt" id="f-company" placeholder="e.g. Tata Consumer Products"></label>
+<label>Their name <span class="hint">Optional. If you don't know it, we write “Hiring Manager”</span><input class="txt" id="f-to" placeholder="e.g. Ms Priya Shah"></label>
+<label>Their job title <span class="hint">Optional</span><input class="txt" id="f-toTitle" placeholder="e.g. HR Manager"></label>
+<label>Company city <span class="hint">Optional</span><input class="txt" id="f-place" placeholder="e.g. Mumbai"></label>
+<label>Where you found it <span class="hint">Optional</span><input class="txt" id="f-source" placeholder="e.g. LinkedIn, Internshala, placement cell"></label>
+<label class="full">Why this company? <span class="hint">One line. This is what makes the letter yours</span><input class="txt" id="f-why" placeholder="e.g. I use your app every day and want to learn how it is marketed"></label>
+<label class="full">When you can start <span class="hint">Optional, useful for internships</span><input class="txt" id="f-avail" placeholder="e.g. from May 2026 for eight weeks"></label>
+</div></fieldset>
+<hr>
+<fieldset><legend>The letter</legend>
+<p class="cvnote">The preview is already written from your details. To change the wording, put the draft in the boxes below and edit it. A box left empty uses the draft.</p>
+<button type="button" class="btn btn-ghost btn-sm" id="useDraft" style="justify-self:start">Put the draft in the boxes to edit</button>
+<label>Opening <span class="hint">What you're applying for</span><textarea class="txt" id="f-p1" rows="3" placeholder="Empty: uses the draft"></textarea></label>
+<label>About you <span class="hint">Your studies, best work and skills</span><textarea class="txt" id="f-p2" rows="5" placeholder="Empty: uses the draft"></textarea></label>
+<label>Why them <span class="hint">Why this company in particular</span><textarea class="txt" id="f-p3" rows="3" placeholder="Empty: uses the draft"></textarea></label>
+<label>Closing <span class="hint">Availability and thanks</span><textarea class="txt" id="f-p4" rows="3" placeholder="Empty: uses the draft"></textarea></label>
+</fieldset>
+<hr>
+<fieldset><legend>Your contact details</legend><p class="cvnote">Filled in from your CV. Change them here if this letter needs different ones.</p><div class="two">
+<label>Full name<input class="txt" id="f-name" autocomplete="name" placeholder="e.g. Aarav Mehta"></label>
+<label>Email<input class="txt" id="f-email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+<label>Phone<input class="txt" id="f-phone" type="tel" autocomplete="tel" placeholder="+91 00000 00000"></label>
+<label>City<input class="txt" id="f-city" autocomplete="address-level2" placeholder="e.g. Ahmedabad"></label>
+<label class="full">LinkedIn or website <span class="hint">Optional</span><input class="txt" id="f-link" placeholder="linkedin.com/in/yourname"></label>
+</div></fieldset>
+</form></section>
+
+<div class="cvside">
+<section class="panel" aria-labelledby="clH" style="padding:16px"><h2 class="ph noprint" id="clH">3 · Your letter</h2>
+<div class="cvstage" id="clStage"><span class="examplebadge noprint" id="exampleBadge">Example · type the role and company to make it yours</span><div class="cvp clp" id="clPage"></div></div>
+<div class="noprint" style="display:grid;gap:10px;margin-top:14px">
+<p class="whynote" id="whyNote" hidden>The highlighted paragraph is general. Add one line in <b>Why this company?</b> so it can only be sent to them.</p>
+<p class="pagenote" id="pageNote" aria-live="polite"></p>
+<div class="cvacts"><button type="button" class="btn btn-primary" id="pdfBtn">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Copy for email</button><button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Clear</button></div>
+<p class="cvnote">Download PDF opens your browser's print screen. Choose <b>Save as PDF</b> as the printer. The yellow highlight doesn't print.</p>
+<div class="status" id="clStatus" aria-live="polite"></div>
+</div></section>
+</div>
+</div>
+
+<section class="block noprint"><h2>Questions</h2><div class="faq"><details><summary>Who writes the letter?</summary><p>You do, with a head start. The page builds a draft from your CV details using fixed sentence patterns: no AI and nothing sent anywhere. Change any words you like before you download.</p></details><details><summary>What should I write in “Why this company”?</summary><p>One specific reason: a product you use, a campaign you liked, a cause they work on, or something a senior told you about working there. Recruiters skip letters that could be sent to any company.</p></details><details><summary>Do I need a CV first?</summary><p>No, but it helps a lot. If you've made your CV on ProDecked in this browser, the letter uses your education, internships and skills automatically.</p></details><details><summary>Should I send it as a PDF or in the email?</summary><p>If the application asks for a cover letter file, download the PDF. If you're applying by email, use Copy for email and paste it into the body, with your CV attached.</p></details><details><summary>Is it free?</summary><p>Yes, with no sign-up and no watermark.</p></details></div></section>
+</main>
+<footer class="foot noprint"><div class="wrap">
+<div><a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="21" height="15" rx="3" fill="var(--blue)" opacity=".28"/><rect x="4" y="8" width="21" height="15" rx="3" fill="var(--blue)"/><path d="m10 15.4 3 3 6-6.2" fill="none" stroke="var(--blue-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="26" width="9" height="2.6" rx="1.3" fill="var(--hi)"/></svg><span>ProDeck<span class="ed">ed</span></span></a>
+<p style="margin-top:12px;max-width:34ch">Free PowerPoint tools that run in your browser. Your files never leave your device.</p>
+<p style="margin-top:12px"><a href="privacy.html">Privacy</a> · <a href="studio.html">Studio (all settings)</a></p></div>
+<div><h4>Create from questions</h4><ul><li><a href="mcq-to-quiz-ppt.html">MCQ to Quiz Deck</a></li><li><a href="shuffle-question-sets.html">Shuffle Question Sets</a></li><li><a href="question-paper-pdf.html">Question Paper PDF</a></li></ul></div><div><h4>Teach with your slides</h4><ul><li><a href="quiz-answer-reveal.html">Add Answer Reveals</a></li><li><a href="countdown-timer-ppt.html">Countdown Timer</a></li><li><a href="animate-ppt.html">Animate Bullets</a></li><li><a href="bigger-text-ppt.html">Make Text Bigger</a></li></ul></div><div><h4>Polish a deck</h4><ul><li><a href="add-slide-numbers.html">Add Slide Numbers</a></li><li><a href="watermark-ppt.html">Watermark or Logo</a></li><li><a href="ppt-transitions.html">Add Transitions</a></li><li><a href="ppt-background-theme.html">Background &amp; Theme</a></li></ul></div>
+</div></footer>
+<script src="assets/stats.js"></script>
+<script src="assets/app.js?v=7"></script><script src="assets/coverletter.js?v=1"></script>
+</body></html>

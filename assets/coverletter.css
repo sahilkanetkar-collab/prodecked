@@ -1,0 +1,47 @@
+/* ProDecked — Cover Letter Builder. Reuses the CV Builder's tool chrome (cvbuilder.css);
+   these rules style the letter page itself (always white paper, one A4 page = 794 x 1123 px). */
+.clp{padding:60px 72px;font-size:14px;line-height:1.62}
+.clp h1{font:700 30px/1.1 var(--d);color:var(--ink)}
+.clp .cl-ct{margin-top:8px;font-size:12.5px;color:var(--mut);display:flex;flex-wrap:wrap}
+.clp .cl-ct span+span::before{content:"·";margin:0 8px;color:var(--am)}
+.clp .cl-b{margin-top:34px;display:grid;gap:13px}
+.clp .cl-date{color:var(--mut)}
+.clp .cl-to{line-height:1.45}
+.clp .cl-subj{margin-top:4px}
+.clp .cl-subj b{color:var(--a)}
+.clp .cl-sign{margin-top:12px;line-height:1.7}
+.clp .ph-empty{color:#a3a9ad;font-style:italic}
+
+/* Classic: centred serif name over a rule */
+.clp.l-classic{--d:Georgia,"Times New Roman",serif}
+.clp.l-classic .cl-h{text-align:center;padding-bottom:14px;border-bottom:2px solid var(--a)}
+.clp.l-classic .cl-ct{justify-content:center}
+
+/* Banner: colour band across the top */
+.clp.l-banner{padding-top:0}
+.clp.l-banner .cl-h{margin:0 -72px;padding:40px 72px 30px;background:var(--a);color:#fff}
+.clp.l-banner h1{color:#fff}
+.clp.l-banner .cl-ct{color:rgba(255,255,255,.88)}
+.clp.l-banner .cl-ct span+span::before{color:rgba(255,255,255,.55)}
+
+/* Edge: a colour strip down the left side */
+.clp.l-edge{padding-left:100px;background:linear-gradient(90deg,var(--a) 0 22px,#fff 22px)}
+.clp.l-edge h1{color:var(--a)}
+.clp.l-edge .cl-h{padding-bottom:14px;border-bottom:1.5px solid var(--as)}
+
+/* Minimal: small name, wide margins */
+.clp.l-minimal{padding:84px 96px}
+.clp.l-minimal h1{font-size:24px;font-weight:500;letter-spacing:.02em}
+.clp.l-minimal .cl-ct{font-size:12px;letter-spacing:.02em}
+.clp.l-minimal .cl-subj b{color:var(--ink)}
+
+/* the tool around it */
+.clcv{padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45}
+.clcv.ok{background:var(--blue-soft)}
+.clcv.warn{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+.kinds{display:flex;gap:10px;flex-wrap:wrap}
+.kinds label{display:flex !important;align-items:center;gap:8px;font-weight:600;padding:8px 14px;border:1.5px solid var(--rule);border-radius:99px;cursor:pointer}
+.kinds input{accent-color:var(--blue);margin:0}
+.kinds label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.whynote{font-size:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 22%,transparent)}
+@media screen{.cvstage .clp .cl-generic{background:color-mix(in srgb,#f0b54a 26%,#fff);border-radius:4px;box-shadow:0 0 0 4px color-mix(in srgb,#f0b54a 26%,#fff)}}

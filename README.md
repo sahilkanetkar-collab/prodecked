@@ -80,3 +80,13 @@ Filled fields are highlighted until the student edits them. Scanned PDFs, photos
 All 12 ProDecked designs, saved as PDF, import back with every field in the right place (tested 30 Nov 2026).
 Usage lines: tool `cv-builder`, event `preset`, tag `import-pdf` / `import-docx` / `import-txt`; failures are `fail` lines
 starting with `import:`.
+
+## Cover Letter (added 30 Nov 2026)
+
+`cover-letter.html` (with `assets/coverletter.js` and `assets/coverletter.css`; it also loads `cvbuilder.css` for the shared
+form, picker and print styles). The student types the role and company; the letter is drafted from the CV Builder's saved
+details (localStorage `pd.cv.v1`): education, the first job or project, a position of responsibility or achievement, and
+skills. The draft uses fixed sentence patterns, no AI. Four paragraph boxes override the draft; an empty box uses it.
+A general "why this company" paragraph is highlighted on screen (not in print) until the student adds a reason.
+Four designs (Classic, Banner, Edge, Minimal), picked to match the CV design the first time. Download PDF (print) or
+Copy for email (with a subject line). Letter details are kept in `pd.cl.v1`. Usage lines use tool `cover-letter`.
