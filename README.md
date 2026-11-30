@@ -60,3 +60,23 @@ Students fill in a form, pick one of 12 designs and a colour, and download an A4
 (Save as PDF). Details are kept only in that browser (localStorage key `pd.cv.v1`). To add a design: add an entry to
 `TEMPLATES` in `cvbuilder.js` and a `.cvp.t-<id>` block in `cvbuilder.css`; every design shares the same markup.
 Usage lines use tool `cv-builder`; the `tag` column holds the design picked.
+
+## CV import (added 30 Nov 2026)
+
+On the CV Builder, students can upload an old CV (PDF or Word .docx; plain .txt also works) and the form fills itself in.
+`assets/cvimport.js` does it in two steps, both in the browser, with no AI and no upload:
+
+1. **Read** the file. PDFs use pdf.js (`assets/pdfjs/`, v3.11 legacy build, loaded only when a PDF is chosen, run with
+   `isEvalSupported:false`). It rebuilds lines from positioned text and handles two-column layouts (sidebar or side panel)
+   and headings in the left margin. Word files are read with JSZip: paragraphs, bullet lists, tables (each row becomes one
+   line, cells separated by tabs) and text boxes.
+2. **Sort** the text into fields with rules: section headings (including letter-spaced ones like "P R O F I L E"),
+   email/phone/links found anywhere, the name from the biggest text at the top, education entries (qualification, board,
+   school, year, marks; marks tables are read by their header row), jobs (role, organisation, dates, points), and lists.
+   Entrance-exam scores written under achievements move to Entrance exams. Date of birth, nationality and similar are left
+   out and shown to the student; text it can't place is shown in a box to copy.
+
+Filled fields are highlighted until the student edits them. Scanned PDFs, photos and old .doc files get a plain message.
+All 12 ProDecked designs, saved as PDF, import back with every field in the right place (tested 30 Nov 2026).
+Usage lines: tool `cv-builder`, event `preset`, tag `import-pdf` / `import-docx` / `import-txt`; failures are `fail` lines
+starting with `import:`.
