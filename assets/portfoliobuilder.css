@@ -1,0 +1,31 @@
+/* ProDecked — Portfolio builder page (portfolio.html). */
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:560px){.looks{grid-template-columns:minmax(0,1fr)}}
+.look{display:grid;gap:8px;padding:10px;border:2px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.look:hover{border-color:var(--ink-2)}
+.look[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
+.look b{font-size:14.5px}.look small{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400;line-height:1.35}
+.lk-sw{display:grid;grid-template-rows:20px 8px 8px;gap:5px;padding:9px;border-radius:8px;background:#fbfaf7;border:1px solid rgba(0,0,0,.08)}
+.lk-sw i{display:block;border-radius:4px;background:#d9dcdd}
+.lk-sw i:first-child{background:var(--a,#1f6b61);width:60%}
+.lk-sw i:last-child{width:75%}
+.look-bold .lk-sw{background:linear-gradient(#fbfaf7,#fbfaf7) 0 100%/100% 55% no-repeat,var(--a,#1f6b61)}
+.look-bold .lk-sw i:first-child{background:#fff}
+.look-dark .lk-sw{background:#111517}
+.look-dark .lk-sw i{background:#2a3236}
+.look-dark .lk-sw i:first-child{background:color-mix(in srgb,var(--a,#1f6b61) 55%,#fff)}
+.togs{display:grid;gap:10px}
+.tog{display:flex !important;align-items:flex-start;gap:10px;font-weight:600}
+.tog input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.tog small{display:block;font-weight:400;font-size:13px;color:var(--ink-2)}
+.pvhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pvhead .ph{margin:0}
+.pvseg{display:inline-flex;border:1.5px solid var(--rule);border-radius:99px;padding:3px}
+.pvseg button{border:0;background:none;font:600 13.5px var(--f-body);color:var(--ink-2);padding:6px 14px;border-radius:99px;cursor:pointer;min-height:0}
+.pvseg button[aria-pressed="true"]{background:var(--blue-soft);color:var(--ink)}
+.pfbox{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--rule);background:#e9e7e1;box-shadow:var(--shadow)}
+.pfbox iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#fff}
+.linkrow{display:grid;gap:6px}
+.linkrow .fl{font:700 15px var(--f-body)}
+.linkrow input{font-size:13px}
+.tog[hidden]{display:none !important}
