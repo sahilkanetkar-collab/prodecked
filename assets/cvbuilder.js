@@ -321,8 +321,10 @@ document.addEventListener("DOMContentLoaded",()=>{
     if(isEmpty(d)){say("Fill in your details first. The CV on screen is only an example.");return}
     track("cv-builder","run",null,state.tpl);
     const old=document.title;document.title=(d.name?d.name+" CV":"My CV");
-    setTimeout(()=>{window.print();document.title=old;track("cv-builder","done",null,state.tpl)},50);
+    setTimeout(()=>{window.print();document.title=old;track("cv-builder","done",null,state.tpl);
+      const nx=$("cvNext");if(nx){nx.classList.add("lit");say("Done. Next, you can make a cover letter or a portfolio website from the same details.")}},50);
   });
+  document.querySelectorAll("#cvNext [data-next]").forEach(a=>a.addEventListener("click",()=>track("cv-builder","next",null,a.dataset.next)));
   $("copyBtn").addEventListener("click",async()=>{
     const d=readForm();if(isEmpty(d)){say("Fill in your details first.");return}
     try{await navigator.clipboard.writeText(asText(d));say("Copied. Paste it into an application form or email.");track("cv-builder","share",null,"copy-text")}

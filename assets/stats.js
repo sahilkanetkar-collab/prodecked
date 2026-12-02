@@ -15,6 +15,9 @@ const isPhone=()=>matchMedia("(pointer: coarse)").matches&&Math.min(screen.width
 const device=()=>isPhone()?"mobile":"desktop";
 
 function send(table,row){
+  /* only from the website itself: a page someone saved and opened from their own computer
+     (file://…) would otherwise send its file path, which can contain their name */
+  if(!/^https?:$/.test(location.protocol))return;
   try{
     fetch(API+"/rest/v1/"+table,{method:"POST",keepalive:true,
       headers:{"apikey":KEY,"Content-Type":"application/json","Prefer":"return=minimal"},

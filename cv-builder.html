@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=3">
-<link rel="stylesheet" href="assets/cvbuilder.css?v=2">
+<link rel="stylesheet" href="assets/cvbuilder.css?v=3">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "CV Builder \u00b7 ProDecked", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "Fill in your details or upload your old CV, pick one of 12 designs and download a print-ready A4 PDF. Free, no sign-up, and your details stay on your device."}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my information uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The CV is made in your browser. Your details are saved only in this browser on this device, so you can close the page and come back."}}, {"@type": "Question", "name": "How do I get a PDF on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Tap Download PDF. On Android choose Save as PDF as the printer. On iPhone, tap Share in the print screen and choose Save to Files."}}, {"@type": "Question", "name": "Which design should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Classic, Executive and Campus are safest for formal applications and college admissions. Sidebar, Banner and Cards suit internships and startups."}}, {"@type": "Question", "name": "Should my CV be one page?", "acceptedAnswer": {"@type": "Answer", "text": "For students, yes. The preview marks where page 2 would start. If it spills over, shorten a few points or try the Compact design."}}, {"@type": "Question", "name": "Can I upload my old CV?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload it as a PDF or Word (.docx) file and the form fills itself in. It is read on your device and not uploaded. The sorting is done by simple rules, so check every section before you download. A scanned or photographed CV has no text to read; save it from Word as a PDF instead."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with no sign-up and no watermark."}}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -86,7 +86,7 @@
 <div class="noprint" style="display:grid;gap:10px;margin-top:14px">
 <p class="pagenote" id="pageNote" aria-live="polite"></p>
 <div class="cvacts"><button type="button" class="btn btn-primary" id="pdfBtn">Download PDF</button><button type="button" class="btn btn-ghost btn-sm" id="copyBtn">Copy as text</button><button type="button" class="btn btn-ghost btn-sm" id="exampleBtn">Load example</button><button type="button" class="btn btn-ghost btn-sm" id="clearBtn">Clear</button></div>
-<p class="cvnote">Next: <a href="cover-letter.html"><b>write a cover letter</b></a> or <a href="portfolio.html"><b>make your portfolio website</b></a> from these details.</p>
+<div class="cvnext" id="cvNext"><b>Next: use the same details, no retyping</b><div class="cvnext-btns"><a class="btn btn-ghost btn-sm" href="cover-letter.html" data-next="cover-letter">Write a cover letter</a><a class="btn btn-ghost btn-sm" href="portfolio.html" data-next="portfolio">Make a portfolio website</a></div></div>
 <p class="cvnote">Download PDF opens your browser's print screen. Choose <b>Save as PDF</b> as the printer. Your details stay saved in this browser.</p>
 <div class="status" id="cvStatus" aria-live="polite"></div>
 </div></section>
@@ -101,6 +101,6 @@
 <p style="margin-top:12px"><a href="privacy.html">Privacy</a> · <a href="studio.html">Studio (all settings)</a></p></div>
 <div><h4>Create from questions</h4><ul><li><a href="mcq-to-quiz-ppt.html">MCQ to Quiz Deck</a></li><li><a href="shuffle-question-sets.html">Shuffle Question Sets</a></li><li><a href="question-paper-pdf.html">Question Paper PDF</a></li></ul></div><div><h4>Teach with your slides</h4><ul><li><a href="quiz-answer-reveal.html">Add Answer Reveals</a></li><li><a href="countdown-timer-ppt.html">Countdown Timer</a></li><li><a href="animate-ppt.html">Animate Bullets</a></li><li><a href="bigger-text-ppt.html">Make Text Bigger</a></li></ul></div><div><h4>Polish a deck</h4><ul><li><a href="add-slide-numbers.html">Add Slide Numbers</a></li><li><a href="watermark-ppt.html">Watermark or Logo</a></li><li><a href="ppt-transitions.html">Add Transitions</a></li><li><a href="ppt-background-theme.html">Background &amp; Theme</a></li></ul></div>
 </div></footer>
-<script src="assets/stats.js"></script>
-<script src="assets/app.js?v=8"></script><script src="assets/cvimport.js?v=1"></script><script src="assets/cvbuilder.js?v=2"></script>
+<script src="assets/stats.js?v=2"></script>
+<script src="assets/app.js?v=8"></script><script src="assets/cvimport.js?v=1"></script><script src="assets/cvbuilder.js?v=3"></script>
 </body></html>

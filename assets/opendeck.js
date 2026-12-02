@@ -72,8 +72,16 @@ async function open(file,{salvage=false}={}){
   }
   if(u[0]===0x25&&u[1]===0x50&&u[2]===0x44&&u[3]===0x46)
     throw oops(`${name} is actually a PDF with a .pptx name. These tools need a real PowerPoint file.`);
-  if(!(u[0]===0x50&&u[1]===0x4b))
+  if(!(u[0]===0x50&&u[1]===0x4b)){
+    const base=String(name).split(/[\\/]/).pop();
+    /* "~$Deck.pptx" is the small lock file PowerPoint leaves next to a deck while it is open: it holds no slides */
+    if(/^~\$/.test(base))
+      throw oops(`${name} is a temporary file PowerPoint makes while a deck is open (its name starts with ~$). It has no slides in it. Pick the file with the same name without ~$ at the start.`);
+    /* "$R…" files are what Windows keeps in the Recycle Bin */
+    if(/^\$R/i.test(base))
+      throw oops(`${name} looks like a file from the Windows Recycle Bin (its name starts with $R), and what's inside isn't a working PowerPoint file. Restore the original first (open the Recycle Bin, right-click the deck, Restore), then try that file.`);
     throw oops(`${name} isn't a PowerPoint (.pptx) file inside, even though its name says so. Open it in PowerPoint and save it as a .pptx.`);
+  }
   let zip=null;
   try{zip=await JSZip.loadAsync(buf)}catch(e){zip=null}
   if(zip){
