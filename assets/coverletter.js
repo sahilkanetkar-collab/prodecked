@@ -221,6 +221,10 @@ function asText(L){
   const t=L.text;
   return ["Subject: "+t.subj,"",t.salute,"",...t.P.flatMap(p=>[p,""]),"Yours sincerely,",t.name||"",t.contact.join(" | ")].join("\n").trim();
 }
+/* a message right under a box that needs filling, so it is seen even when the page scrolls up to it on a phone */
+function hint(el,m){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});let n=el.parentNode.querySelector(".fieldhint");
+  if(!n){n=document.createElement("span");n.className="fieldhint";n.setAttribute("role","alert");el.after(n)}n.textContent=m;
+  el.addEventListener("input",()=>{if(n.parentNode)n.remove()},{once:true})}
 function say(m){const s=$("clStatus");s.textContent=m;clearTimeout(say.t);say.t=setTimeout(()=>{if(s.textContent===m)s.textContent=""},5000)}
 
 /* ---------- the "from your CV" box ---------- */
@@ -253,6 +257,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
   $("clForm").addEventListener("input",refresh);
   $("clForm").addEventListener("change",refresh);
+  $("jumpLetter")&&$("jumpLetter").addEventListener("click",()=>track("cover-letter","next",null,"see-letter"));
   $("useDraft").addEventListener("click",()=>{
     const d=readForm();
     if(PARAS.some(k=>d[k])&&!confirm("Replace what you've written in the paragraph boxes with the draft?"))return;
@@ -261,8 +266,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
   $("pdfBtn").addEventListener("click",()=>{
     const d=readForm();
-    if(!d.role||!d.company){say("Add the role and the company name first.");($(!d.role?"f-role":"f-company")).focus();return}
-    if(!(d.name||cv.name)){say("Add your name first.");$("f-name").focus();return}
+    if(!d.role||!d.company){const el=$(!d.role?"f-role":"f-company");say("Add the role and the company name first.");hint(el,"Type the "+(!d.role?"role":"company")+" here first, then download.");return}
+    if(!(d.name||cv.name)){say("Add your name first.");hint($("f-name"),"Add your name here first, then download.");return}
+    say("");document.querySelectorAll(".fieldhint").forEach(n=>n.remove());
     track("cover-letter","run",null,state.tpl);
     const old=document.title;document.title=(d.name||cv.name)+" cover letter "+d.company;
     setTimeout(()=>{window.print();document.title=old;track("cover-letter","done",null,state.tpl)},50);

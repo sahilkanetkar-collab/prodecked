@@ -285,3 +285,9 @@
 .cvnext{background:var(--blue-soft);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:14px;transition:box-shadow .3s}
 .cvnext-btns{display:flex;flex-wrap:wrap;gap:8px}
 .cvnext.lit{box-shadow:0 0 0 2.5px var(--blue)}
+
+/* two columns (form | preview) only on wide screens; phones keep the single column from site.css */
+@media (min-width:901px){.workbench.wb-cv{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}.workbench.wb-pf{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+/* phone-only shortcut from the form down to the finished page */
+.jumpdown{display:none}
+@media (max-width:900px){.jumpdown{display:flex;justify-content:center;margin-top:4px}}

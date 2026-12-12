@@ -45,3 +45,5 @@
 .kinds label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
 .whynote{font-size:14px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--hi) 22%,transparent)}
 @media screen{.cvstage .clp .cl-generic{background:color-mix(in srgb,#f0b54a 26%,#fff);border-radius:4px;box-shadow:0 0 0 4px color-mix(in srgb,#f0b54a 26%,#fff)}}
+
+.fieldhint{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--pen,#c2410c)}
